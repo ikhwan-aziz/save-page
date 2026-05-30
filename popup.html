@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Complete Page Saver</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <h1>Complete Page Saver</h1>
+          <p id="pageHost">Ready to capture this tab</p>
+        </div>
+        <div class="mark" aria-hidden="true">S</div>
+      </header>
+
+      <section class="panel">
+        <label class="option selected">
+          <input type="radio" name="mode" value="mhtml" checked>
+          <span>
+            <strong>MHTML archive</strong>
+            <small>Most faithful Chrome/Edge offline snapshot.</small>
+          </span>
+        </label>
+        <label class="option">
+          <input type="radio" name="mode" value="single-html">
+          <span>
+            <strong>Embedded HTML</strong>
+            <small>Cache-first single file with images, CSS, scripts, fonts, and media embedded where possible.</small>
+          </span>
+        </label>
+      </section>
+
+      <section class="toggles" aria-label="Capture options">
+        <label>
+          <input id="includeScripts" type="checkbox" checked>
+          <span>Include scripts</span>
+        </label>
+        <label>
+          <input id="includeMedia" type="checkbox" checked>
+          <span>Include audio/video</span>
+        </label>
+        <label>
+          <input id="preserveForms" type="checkbox" checked>
+          <span>Preserve form values</span>
+        </label>
+      </section>
+
+      <button id="saveButton" type="button">
+        <span class="buttonIcon" aria-hidden="true">↓</span>
+        Save current page
+      </button>
+
+      <div class="status" role="status" aria-live="polite">
+        <div id="statusTitle">Idle</div>
+        <progress id="progress" value="0" max="100"></progress>
+        <p id="statusDetail">Open the page online, wait until it finishes loading, scroll important sections, then save.</p>
+      </div>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
